@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recall - Learn Smarter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- OPENING -->
+  <section id="welcome" class="screen welcome">
+    <div class="logo">R</div>
+    <h1>Recall</h1>
+    <p>Learn • Remember • Achieve</p>
+    <div class="loader"></div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="auth" class="screen hidden">
+    <div class="auth-box">
+      <div class="logo">R</div>
+      <h1 id="authHeading">Create Account</h1>
+      <p>Welcome to Recall!</p>
+
+      <div id="registerFields">
+        <input id="name" placeholder="Your name">
+      </div>
+
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password">
+
+      <button id="authButton">Create Account</button>
+      <p id="authMessage"></p>
+
+      <p class="switch">
+        Already have an account?
+        <span id="switchAuth">Login</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app" class="hidden">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="small-logo">R</div>
+        <h2>Recall</h2>
+      </div>
+      <span class="tag">Keep Learning ✨</span>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <p>Welcome back!</p>
+        <h1 id="greeting">Hello, Learner 👋</h1>
+        <p>Make today a great learning day.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <h2 id="cardCount">0</h2>
+          <p>Flashcards</p>
+        </div>
+        <div class="stat">
+          <h2 id="homeGradePoints">0</h2>
+          <p>Grade Points</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Explore Subjects 📚</h2>
+      <div id="subjectTiles" class="subject-grid"></div>
+
+      <button id="startLearning" class="main-button">Start Learning</button>
+      <button id="shareButton" class="share-button">Share My Progress ↗</button>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore" class="page">
+      <h1>Explore Flashcards 📖</h1>
+
+      <select id="subject">
+        <option value="All">All Subjects</option>
+      </select>
+
+      <div class="flashcard-area">
+        <div id="flashcard" class="flashcard">
+          <div class="card-inner">
+            <div class="card-front">
+              <span>QUESTION</span>
+              <h2 id="cardText">Choose a subject</h2>
+              <p>Tap to reveal answer</p>
+            </div>
+            <div class="card-back">
+              <span>ANSWER</span>
+              <h2 id="cardAnswer">Answer appears here</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="cardPosition" class="center">0 / 0</p>
+
+      <div class="button-row">
+        <button id="previous">← Previous</button>
+        <button id="next">Next →</button>
+      </div>
+
+      <div class="button-row">
+        <button id="addCard">+ Add Card</button>
+        <button id="editCard">Edit</button>
+        <button id="deleteCard">Delete</button>
+      </div>
+
+      <div id="cardEditor" class="editor hidden">
+        <h2 id="editorHeading">Add Flashcard</h2>
+        <select id="newSubject"></select>
+        <input id="newQuestion" placeholder="Enter question">
+        <textarea id="newAnswer" placeholder="Enter answer"></textarea>
+        <button id="saveCard">Save Card</button>
+        <button id="cancelCard">Cancel</button>
+        <p id="editorMessage"></p>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="searchPage" class="page">
+      <h1>Search 🔍</h1>
+      <input id="searchBox" placeholder="Search questions or subjects...">
+      <div id="results"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+      <h1>Daily Quiz 🧠</h1>
+      <p>Test what you have learned!</p>
+
+      <select id="quizSubject">
+        <option value="All">All Subjects</option>
+      </select>
+
+      <div class="quiz-box">
+        <p>YOUR QUESTION</p>
+        <h2 id="quizQuestion">Press Start Quiz</h2>
+        <input id="quizAnswer" placeholder="Type your answer">
+        <button id="checkAnswer">Check Answer</button>
+        <p id="feedback"></p>
+        <p id="correctAnswer"></p>
+        <button id="nextQuiz">Next Question</button>
+      </div>
+
+      <h2 id="grade">Grade Points: 0</h2>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+      <h1>My Profile 👤</h1>
+
+      <div class="profile-card">
+        <div id="profileAvatar" class="avatar">R</div>
+        <h2 id="profileDisplayName">Learner</h2>
+        <p id="profileGradePoints">Grade Points: 0</p>
+        <p id="profileCorrectAnswers">Correct Answers: 0</p>
+        <p id="profileAttempts">Attempts: 0</p>
+      </div>
+
+      <div class="editor">
+        <input id="profileNameInput" placeholder="Name">
+        <input id="profileEmailInput" placeholder="Email">
+        <input id="profileAgeInput" type="number" placeholder="Age">
+        <input id="profilePhoneInput" placeholder="Phone Number">
+        <input id="profileCollegeInput" placeholder="College">
+        <input id="profileCourseInput" placeholder="Course / Department">
+        <textarea id="profileBioInput" placeholder="About me"></textarea>
+        <button id="saveProfile">Save Profile</button>
+        <p id="profileMessage"></p>
+      </div>
+
+      <button id="logout" class="logout">Logout</button>
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button data-page="home">🏠<span>Home</span></button>
+      <button data-page="explore">📚<span>Explore</span></button>
+      <button data-page="searchPage">🔍<span>Search</span></button>
+      <button data-page="quiz">🧠<span>Quiz</span></button>
+      <button data-page="profile">👤<span>Profile</span></button>
+    </nav>
+  </main>
+
+  <div id="sparkles"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
